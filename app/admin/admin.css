@@ -128,8 +128,23 @@
 .save-bar .msg.ok { color: var(--a-brand-2); font-weight: 700; }
 .form-error { color: var(--a-danger); font-weight: 600; font-size: .92rem; }
 
-/* login */
-.admin-login-shell { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f5fa; padding: 20px; }
+/* login — renders bare (no .admin-shell wrapper), so it needs its own copy
+   of the palette variables: .admin-btn and .form-error read them, and
+   without them the Sign in button came out white-on-transparent. */
+.admin-login-shell {
+  --a-bg: #f6f5fa;
+  --a-panel: #ffffff;
+  --a-ink: #211d33;
+  --a-soft: #6a6480;
+  --a-line: #e2def0;
+  --a-brand: #6d28d9;
+  --a-brand-2: #5b21b6;
+  --a-tint: #efeafd;
+  --a-danger: #b3372c;
+  --a-warn-bg: #fdf0e3;
+  --a-warn: #9a5b13;
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f5fa; padding: 20px;
+}
 .admin-login-card { background: #fff; border: 1px solid #e2def0; border-top: 3px solid #6d28d9; border-radius: 12px; padding: 30px; width: 100%; max-width: 380px; box-shadow: 0 18px 44px rgba(33, 29, 51, .1); }
 .admin-login-card h1 { margin: 12px 0 6px; font-size: 1.3rem; }
 .admin-login-card p { margin: 0 0 18px; color: #6a6480; font-size: .93rem; line-height: 1.5; }
