@@ -74,3 +74,14 @@ create policy "settings: anyone can read"
 
 -- No public write policy on site_settings: saves from /admin go through
 -- the site's API route with the service-role key.
+
+-- Role grants (REQUIRED — added 2026-12-01 during the live connection:
+-- a new table grants nothing to anon/authenticated/service_role by
+-- default; without these the site's service-role writes fail with
+-- "permission denied for table links", SQLSTATE 42501.)
+grant select, insert on public.links to anon, authenticated;
+grant select, insert on public.clicks to anon, authenticated;
+grant select on public.site_settings to anon, authenticated;
+grant select, insert, update, delete on public.links to service_role;
+grant select, insert, update, delete on public.clicks to service_role;
+grant select, insert, update, delete on public.site_settings to service_role;
