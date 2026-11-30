@@ -1,5 +1,21 @@
 import "./globals.css";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { getSettings } from "../lib/settings";
+
+// Self-hosted at build time by next/font — no runtime font requests.
+// Bricolage Grotesque carries the display voice; Instrument Sans the UI.
+const fontDisplay = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--f-display",
+  display: "swap",
+});
+const fontBody = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--f-body",
+  display: "swap",
+});
 
 // Minimal root shell: public pages add their own header/footer through
 // the (public) route-group layout; /admin brings its own chrome.
@@ -24,7 +40,7 @@ export async function generateMetadata() {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${fontDisplay.variable} ${fontBody.variable}`}>
       <body>{children}</body>
     </html>
   );

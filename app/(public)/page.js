@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ShortenerBox from "../../components/ShortenerBox";
 import RecentLinks from "../../components/RecentLinks";
+import Reveal from "../../components/Reveal";
 import { getSettings } from "../../lib/settings";
 import { globalStats } from "../../lib/store";
 
@@ -53,6 +54,45 @@ const FEATURES = [
   },
 ];
 
+const STEPS = [
+  {
+    num: "01",
+    title: "Paste the long URL",
+    text: "Drop in the address exactly as you found it — parameters, tracking codes and all. Nothing to clean up first.",
+    icon: (
+      <>
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <path d="M9 4.5V3h6v1.5M9 12h6M9 16h4" />
+      </>
+    ),
+  },
+  {
+    num: "02",
+    title: "Snip it",
+    text: "One click makes a short link and a QR code. Swap the random code for a custom back-half if words suit it better.",
+    icon: (
+      <>
+        <circle cx="6" cy="6" r="2.6" />
+        <circle cx="6" cy="18" r="2.6" />
+        <path d="M8.2 7.8L20 19M8.2 16.2L20 5" />
+      </>
+    ),
+  },
+  {
+    num: "03",
+    title: "Share it anywhere",
+    text: "Post it, print it, text it. Every click is counted, and the dashboard shows the tally whenever you check in.",
+    icon: (
+      <>
+        <circle cx="6" cy="12" r="2.6" />
+        <circle cx="17.5" cy="5.5" r="2.6" />
+        <circle cx="17.5" cy="18.5" r="2.6" />
+        <path d="M8.4 10.8l6.8-4M8.4 13.2l6.8 4" />
+      </>
+    ),
+  },
+];
+
 export default async function HomePage() {
   const settings = await getSettings();
   const stats = await globalStats().catch(() => ({ totalLinks: 0, totalClicks: 0 }));
@@ -79,27 +119,54 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section" id="features">
+      <section className="section" id="how">
         <div className="wrap">
-          <p className="section-eyebrow">What you get</p>
-          <h2 className="section-title">Everything a link needs, nothing it doesn&apos;t</h2>
-          <div className="feature-grid">
-            {FEATURES.map((f) => (
-              <article className="feature-card" key={f.title}>
-                <span className="feature-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    {f.icon}
-                  </svg>
-                </span>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </article>
+          <p className="section-eyebrow">How it works</p>
+          <h2 className="section-title">Three steps, ten seconds</h2>
+          <div className="steps-grid">
+            {STEPS.map((s, i) => (
+              <Reveal key={s.num} delay={i * 80}>
+                <article className="step-card">
+                  <div className="step-top">
+                    <span className="step-num" aria-hidden="true">{s.num}</span>
+                    <span className="step-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        {s.icon}
+                      </svg>
+                    </span>
+                  </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section-band" id="qr">
+      <section className="section section-band" id="features">
+        <div className="wrap">
+          <p className="section-eyebrow">What you get</p>
+          <h2 className="section-title">Everything a link needs, nothing it doesn&apos;t</h2>
+          <div className="feature-grid">
+            {FEATURES.map((f, i) => (
+              <Reveal key={f.title} delay={(i % 3) * 70}>
+                <article className="feature-card">
+                  <span className="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      {f.icon}
+                    </svg>
+                  </span>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="qr">
         <div className="wrap band-in">
           <div>
             <p className="section-eyebrow">Print meets phone</p>
@@ -112,9 +179,9 @@ export default async function HomePage() {
             <Link href="/" className="btn btn-primary">Make a link + QR</Link>
           </div>
           <div className="band-points">
-            <div><strong>Print-ready PNG</strong><span>High-resolution, deep-violet on white — scans cleanly at small sizes.</span></div>
-            <div><strong>Same link, both worlds</strong><span>The QR code points at your short link, so its clicks are counted too.</span></div>
-            <div><strong>Change your mind later</strong><span>Disable the link and the printed code stops working with it — no reprints needed for a takedown.</span></div>
+            <Reveal delay={0}><div className="band-point"><strong>Print-ready PNG</strong><span>High-resolution, deep-violet on white — scans cleanly at small sizes.</span></div></Reveal>
+            <Reveal delay={80}><div className="band-point"><strong>Same link, both worlds</strong><span>The QR code points at your short link, so its clicks are counted too.</span></div></Reveal>
+            <Reveal delay={160}><div className="band-point"><strong>Change your mind later</strong><span>Disable the link and the printed code stops working with it — no reprints needed for a takedown.</span></div></Reveal>
           </div>
         </div>
       </section>

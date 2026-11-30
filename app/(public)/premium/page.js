@@ -1,4 +1,5 @@
 import { getSettings } from "../../../lib/settings";
+import Reveal from "../../../components/Reveal";
 
 export async function generateMetadata() {
   const settings = await getSettings();
@@ -16,8 +17,9 @@ export default async function PremiumPage() {
         <p className="page-sub">{settings.premiumIntro}</p>
 
         <div className="tier-grid">
-          {pricing.tiers.map((tier) => (
-            <article className={`tier-card${tier.featured ? " tier-featured" : ""}`} key={tier.id}>
+          {pricing.tiers.map((tier, i) => (
+            <Reveal key={tier.id} delay={i * 80}>
+            <article className={`tier-card${tier.featured ? " tier-featured" : ""}`}>
               {tier.featured ? <span className="tier-badge">Most popular</span> : null}
               <h3>{tier.name}</h3>
               <p className="tier-price">
@@ -39,6 +41,7 @@ export default async function PremiumPage() {
                 {tier.cta}
               </a>
             </article>
+            </Reveal>
           ))}
         </div>
 

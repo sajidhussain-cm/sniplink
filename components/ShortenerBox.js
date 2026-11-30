@@ -148,8 +148,8 @@ export default function ShortenerBox() {
             </a>
             <span className="result-dest">→ {result.url}</span>
             <div className="result-actions">
-              <button type="button" className="btn btn-primary" onClick={copy}>
-                {copied ? "Copied" : "Copy link"}
+              <button type="button" className={`btn btn-primary${copied ? " is-copied" : ""}`} onClick={copy}>
+                {copied ? "✓ Copied" : "Copy link"}
               </button>
               <a className="btn btn-ghost" href="/dashboard">Track its clicks</a>
             </div>
