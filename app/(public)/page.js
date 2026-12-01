@@ -94,8 +94,10 @@ const STEPS = [
 ];
 
 export default async function HomePage() {
-  const settings = await getSettings();
-  const stats = await globalStats().catch(() => ({ totalLinks: 0, totalClicks: 0 }));
+  const [settings, stats] = await Promise.all([
+    getSettings(),
+    globalStats().catch(() => ({ totalLinks: 0, totalClicks: 0 })),
+  ]);
   const pro = settings.pricing.tiers.find((t) => t.featured) || settings.pricing.tiers[1];
 
   return (
