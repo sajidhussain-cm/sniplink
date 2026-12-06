@@ -28,6 +28,8 @@ export default function Footer({ siteName = SITE_NAME, tagline = SITE_TAGLINE })
           <h4>Site</h4>
           <Link href="/admin">Admin panel</Link>
           <Link href="/premium">Pricing</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Use</Link>
           <Link href="/">Home</Link>
         </nav>
       </div>
